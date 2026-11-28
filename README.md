@@ -31,6 +31,7 @@ wget https://raw.githubusercontent.com/yumaoss/My_tools/refs/heads/main/10-tcp-b
 1. Cloudflare 控制台 → 右上角头像 → **My Profile → API Tokens → Create Token**。
 2. 选择 **Edit zone DNS** 模板，或自定义：
    - 权限：`Zone` → `DNS` → `Edit`
+   - Zone → Zone → Read
    - 资源：`Include` → `Specific zone` → 选择你的域名
 3. 创建后复制 Token，运行脚本时粘贴（输入不回显）。
 
