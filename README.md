@@ -13,42 +13,8 @@ cd sysctl.d
 
 wget https://raw.githubusercontent.com/yumaoss/My_tools/refs/heads/main/10-tcp-buffer.conf
 
-# AnyTLS + 真实网站 一键管理脚本
+# 管理脚本
 
-在一台 VPS 上一键部署 **sing-box AnyTLS** 与一个**真实的 HTTPS 静态网站**，两者共用 443 端口，通过 SNI 自动分流。证书使用 Let's Encrypt（Cloudflare DNS-01 验证），安装完成后直接输出可粘贴的 **Mihomo (Clash.Meta)** 节点配置。
-
-> 仅供自建自用与学习研究，请遵守所在地区的法律法规。
-
----
-
-## 工作原理
-
-```
-                       443/TCP
-  客户端 / 浏览器 / 探测者 ──────►  nginx (stream, ssl_preread 读取 SNI)
-                                      │
-              SNI = 代理域名 ─────────┼──────► sing-box AnyTLS  (127.0.0.1:8443)
-                                      │
-              其他一切(网站域名/IP) ──┴──────► nginx 真实网站     (127.0.0.1:8444)
-```
-
-- 只有你的客户端知道**代理域名**，并用它作为 SNI，流量进入 AnyTLS。
-- 浏览器访问、直连 IP、主动探测等，看到的都是一个带有效证书的正常网站。
-- 这也是需要**两个域名**的原因：同一个 SNI 无法区分"代理"和"网站"。两个域名可以是同一主域名下的两个子域名。
-
-## 功能
-
-| 功能 | 说明 |
-|---|---|
-| 一键安装 | nginx + sing-box + 证书 + DNS + 网站，全自动 |
-| Cloudflare 集成 | 通过 API Token 自动创建/更新 A 记录，DNS-01 申请证书，**无需开放 80 端口** |
-| 真实网站 | 默认部署 `index.html`，下载失败自动使用占位页 |
-| Mihomo 输出 | 安装完成与"查看节点信息"均输出 `proxies` 片段，并保存到 `/root/mihomo-anytls.yaml` |
-| sing-box 内核更新 | 稳定版 / 测试版可选，更新失败自动回滚 |
-| nginx 更新 | 更新前备份配置，校验失败自动恢复 |
-| 证书自动续期 | certbot 续期后通过钩子同步证书并重载服务 |
-| 状态自检 | 检查服务、端口与网站响应 |
-| BBR | 一键开启 |
 
 ## 环境要求
 
